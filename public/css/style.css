@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+:root{
+    --primary-color: #333333;
+    --primary-light: #fff4e6;
+    --muted-grey: #727272;
+    --backround-grey: #EBEBEB;
+    --font: "Carlito", sans-serif;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: var(--primary-light);
+    font-family: var(--font);
+    color: var(--primary-color);
+    font-size: 1.15rem;
+    line-height: 1.4;
+    padding: 1rem;
+}
+
+.container{
+    width: 60%;
+    margin: 0 auto;
+}
+
+ul{ list-style: none; }
+
+/* ---------- Header ---------- */
+header h1{
+    font-size: clamp(2.2rem, 5vw, 3rem);
+    margin-bottom: 1.5rem;
+}
+
+.card{
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    background-color: var(--backround-grey);
+    border-radius: 24px;
+    padding: 2.5rem;
+}
+
+.cv-image{
+    width: clamp(160px, 18vw, 235px);
+    aspect-ratio: 1;
+    border-radius: 24px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.cv-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.info{ flex: 1; min-width: 0; }
+
+.info h2{
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+}
+
+.columns{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    color: var(--muted-grey);
+}
+
+.details{ font-weight: 700; }
+.details li{ margin-bottom: .9rem; }
+
+.contact li{
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: .9rem;
+    overflow-wrap: anywhere;
+}
+
+.contact i{
+    width: 1.5rem;
+    text-align: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+/* ---------- Main sections ---------- */
+.main{ margin-top: 2rem; }
+.main > div{ margin-bottom: 2.5rem; }
+
+.main-title{
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    font-size: 1.5rem;
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+.main-title i{
+    width: 1.6rem;
+    text-align: center;
+    font-style: normal;
+}
+
+.about-me-text, .job-description p, .school-description p{
+    color: var(--muted-grey);
+}
+
+/* Experience + Education rows */
+.job, .school{
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 1rem;
+    padding-left: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.job-years, .school-years{
+    font-weight: 700;
+    padding-top: .2rem;
+}
+
+.job-description h3, .school-description h3, .cert-lesser-title{
+    font-size: 1.4rem;
+    font-style: italic;
+    line-height: 1.2;
+}
+
+.company, .school-place{
+    font-size: 1.2rem;
+    color: var(--muted-grey);
+    margin-bottom: .4rem;
+}
+
+.job-description p:last-child, .school-description p:last-child{
+    max-width: 26rem;
+}
+
+/* Skills */
+.skills-list{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 17rem));
+    gap: 1.5rem 4rem;
+    padding-left: 4rem;
+}
+
+.skills-list li{
+    background-color: var(--backround-grey);
+    color: var(--muted-grey);
+    border-radius: 999px;
+    padding: .5rem 1rem;
+}
+
+/* Certifications */
+.certs{ padding-left: 1.5rem; }
+
+.certificates{
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    margin-bottom: 1.5rem;
+}
+
+.certificates > i{
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    background-color: var(--backround-grey);
+    border-radius: 10px;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.cert-overview p{ font-size: 1rem; }
+
+/* ---------- Footer ---------- */
+footer{
+    text-align: center;
+    color: var(--muted-grey);
+    padding: 1.5rem 0 .5rem;
+    border-top: 1px solid var(--backround-grey);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1200px){
+    .container{ width: 80%; }
+}
+
+@media (max-width: 800px){
+    .container{ width: 100%; }
+    .card{
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1.5rem;
+        gap: 1.5rem;
+    }
+    .columns{ flex-direction: column; align-items: center; text-align: left; }
+    .skills-list{ padding-left: 0; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .job, .school{ grid-template-columns: 1fr; gap: .25rem; padding-left: 0; }
+    .certs{ padding-left: 0; }
+}
+
+@media (max-width: 440px){
+    .skills-list{ grid-template-columns: 1fr; }
+}
